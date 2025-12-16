@@ -30,6 +30,25 @@ HashMap* create_map() {
     return map;
 }
 
+void insert(HashMap* map, const char* key, int value) {
+    unsigned int index = hash(key);
+    Entry* entry = map->buckets[index];
+
+    while (entry != NULL) {
+        if (strcmp(entry->key, key) == 0) {
+            entry->value = value;
+            return;
+        }
+        entry = entry->next;
+    }
+
+    Entry* new_entry = malloc(sizeof(Entry));
+    new_entry->key = strdup(key);
+    new_entry->value = value;
+    new_entry->next = map->buckets[index];
+    map->buckets[index] = new_entry;
+}
+
 int main() {
     printf("HashMap implementation\n");
     HashMap* map = create_map();
