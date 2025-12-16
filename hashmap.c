@@ -49,6 +49,20 @@ void insert(HashMap* map, const char* key, int value) {
     map->buckets[index] = new_entry;
 }
 
+int get(HashMap* map, const char* key, int* value) {
+    unsigned int index = hash(key);
+    Entry* entry = map->buckets[index];
+
+    while (entry != NULL) {
+        if (strcmp(entry->key, key) == 0) {
+            *value = entry->value;
+            return 1;
+        }
+        entry = entry->next;
+    }
+    return 0;
+}
+
 int main() {
     printf("HashMap implementation\n");
     HashMap* map = create_map();
