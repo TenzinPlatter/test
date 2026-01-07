@@ -7,6 +7,7 @@ def setup():
         'host': 'localhost',
         'port': 8080,
         'timeout': 30,
+        'ssl_enabled': True,
     }
 
     return start_server(config)
