@@ -18,6 +18,7 @@ def setup_helper(context):
         'port': 8080,
         'timeout': 30,
         'live_mode': not recording_mode,
+        'debug': True,
     }
 
     return start_server(config)
