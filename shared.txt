@@ -1,4 +1,0 @@
-Line 1: Initial content
-Line 2: Modified by MAIN branch
-Line 3: More content
-Line 4: Final line
