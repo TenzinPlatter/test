@@ -15,37 +15,14 @@ find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 
 
-find_path(LOCAL_LIB_INCLUDE_DIR mylocal.h
-  # look for mylib.h in the PATHS provided, i.e. hardcoded /usr/local/include,
-  # else we look in LOCAL_LIB_DIR, which we set in our pixi.toml
-  PATHS /usr/local/include $ENV{LOCAL_LIB_DIR}/include
-  NO_DEFAULT_PATH # this is required, stops cmake from looking in ONLY
-  # sysroot (conda build environment tells cmake to not look anywhere else) so
-  # instead for these specific library overrides we provide the paths explicitly
-)
-
-# same as above, we are just looking for the lib, not the header
-find_library(LOCAL_LIB_LIBRARY mylocal
-  PATHS /usr/local/lib $ENV{LOCAL_LIB_DIR}/lib
-  NO_DEFAULT_PATH
-)
-
-# Sanity check to make sure we found them
-if(NOT LOCAL_LIB_LIBRARY)
-  message(FATAL_ERROR "Could not find mylib")
-endif()
-
-if(NOT LOCAL_LIB_INCLUDE_DIR)
-  message(FATAL_ERROR "Could not find mylib include")
-endif()
-
-find_library(LOCAL_LIB_LIBRARY mylocal REQUIRED)
-find_path(LOCAL_LIB_INCLUDE_DIR mylocal.h REQUIRED)
+# Find system libuuid via PkgConfig (Ubuntu: apt install uuid-dev)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(UUID REQUIRED uuid)
 
 add_executable(talker src/node.cpp)
 ament_target_dependencies(talker rclcpp std_msgs)
-target_include_directories(talker PRIVATE ${LOCAL_LIB_INCLUDE_DIR})
-target_link_libraries(talker ${LOCAL_LIB_LIBRARY})
+target_include_directories(talker PRIVATE ${UUID_INCLUDE_DIRS})
+target_link_libraries(talker ${UUID_LIBRARIES})
 
 install(TARGETS
   talker

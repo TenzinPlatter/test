@@ -5,7 +5,7 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
-#include "mylocal.h"
+#include <uuid/uuid.h>
 
 using namespace std::chrono_literals;
 
@@ -27,7 +27,14 @@ class MinimalPublisher : public rclcpp::Node
     void timer_callback()
     {
       auto message = std_msgs::msg::String();
-      message.data = std::string(mylocal_get_greeting()) + " " + std::to_string(count_++);
+
+      // Generate UUID using system libuuid
+      uuid_t uuid;
+      char uuid_str[37];
+      uuid_generate(uuid);
+      uuid_unparse(uuid, uuid_str);
+
+      message.data = "UUID: " + std::string(uuid_str) + " count: " + std::to_string(count_++);
       RCLCPP_INFO(this->get_logger(), "Publishing: '%s'", message.data.c_str());
       publisher_->publish(message);
     }
