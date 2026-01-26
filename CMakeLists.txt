@@ -26,13 +26,17 @@ find_path(LOCAL_LIB_INCLUDE_DIR mylocal.h
 
 # same as above, we are just looking for the lib, not the header
 find_library(LOCAL_LIB_LIBRARY mylocal
-  PATHS /usr/local/lib $ENV{MYLIB_DIR}/lib
+  PATHS /usr/local/lib $ENV{LOCAL_LIB_DIR}/lib
   NO_DEFAULT_PATH
 )
 
 # Sanity check to make sure we found them
-if(NOT MYLIB_INCLUDE_DIR OR NOT MYLIB_LIBRARY)
+if(NOT LOCAL_LIB_LIBRARY)
   message(FATAL_ERROR "Could not find mylib")
+endif()
+
+if(NOT LOCAL_LIB_INCLUDE_DIR)
+  message(FATAL_ERROR "Could not find mylib include")
 endif()
 
 find_library(LOCAL_LIB_LIBRARY mylocal REQUIRED)
