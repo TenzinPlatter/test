@@ -18,12 +18,31 @@ find_package(example_interfaces REQUIRED)
 # Find libmylocal via CMake config file
 find_package(mylocal REQUIRED)
 
+# Library
+add_library(${PROJECT_NAME}_lib src/pub.cpp)
+target_include_directories(${PROJECT_NAME}_lib PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+
+# Executable
 add_executable(talker src/node.cpp)
 ament_target_dependencies(talker rclcpp std_msgs)
 target_link_libraries(talker mylocal::mylocal)
 
+install(TARGETS ${PROJECT_NAME}_lib
+  EXPORT export_${PROJECT_NAME}
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin)
+
+install(DIRECTORY include/
+  DESTINATION include)
+
 install(TARGETS
   talker
   DESTINATION lib/${PROJECT_NAME})
+
+ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
+ament_export_include_directories(include)
 
 ament_package()
