@@ -13,7 +13,6 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
-
 find_package(example_interfaces REQUIRED)
 
 # Find libmylocal via CMake config file
