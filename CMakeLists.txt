@@ -14,15 +14,14 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 
+find_package(example_interfaces REQUIRED)
 
-# Find system libuuid via PkgConfig (Ubuntu: apt install uuid-dev)
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(UUID REQUIRED uuid)
+# Find libmylocal via CMake config file
+find_package(mylocal REQUIRED)
 
 add_executable(talker src/node.cpp)
 ament_target_dependencies(talker rclcpp std_msgs)
-target_include_directories(talker PRIVATE ${UUID_INCLUDE_DIRS})
-target_link_libraries(talker ${UUID_LIBRARIES})
+target_link_libraries(talker mylocal::mylocal)
 
 install(TARGETS
   talker
