@@ -4,36 +4,43 @@
 #include <string>
 
 #include "rclcpp/rclcpp.hpp"
-#include "std_msgs/msg/string.hpp"
-#include "mylocal.h"
+#include "maritime_joystick_msgs/msg/joy_with_info.hpp"
 
 using namespace std::chrono_literals;
-
-/* This example creates a subclass of Node and uses std::bind() to register a
-* member function as a callback from the timer. */
 
 class MinimalPublisher : public rclcpp::Node
 {
   public:
     MinimalPublisher()
-    : Node("minimal_publisher"), count_(0)
+    : Node("minimal_publisher")
     {
-      publisher_ = this->create_publisher<std_msgs::msg::String>("topic", 10);
+      this->declare_parameter<std::string>("control_unit_id", "control_unit_0");
+      this->declare_parameter<std::string>("device_id", "device_0");
+
+      control_unit_id_ = this->get_parameter("control_unit_id").as_string();
+      device_id_ = this->get_parameter("device_id").as_string();
+
+      publisher_ = this->create_publisher<maritime_joystick_msgs::msg::JoyWithInfo>("topic", 10);
       timer_ = this->create_wall_timer(
-      500ms, std::bind(&MinimalPublisher::timer_callback, this));
+        500ms, std::bind(&MinimalPublisher::timer_callback, this));
+
+      RCLCPP_INFO(this->get_logger(), "Starting publisher: control_unit_id='%s' device_id='%s'",
+        control_unit_id_.c_str(), device_id_.c_str());
     }
 
   private:
     void timer_callback()
     {
-      auto message = std_msgs::msg::String();
-      message.data = std::string(mylocal_get_greeting()) + " " + std::to_string(count_++);
-      RCLCPP_INFO(this->get_logger(), "publishing: '%s'", message.data.c_str());
+      auto message = maritime_joystick_msgs::msg::JoyWithInfo();
+      message.info.control_unit_id = control_unit_id_;
+      message.info.device_id = device_id_;
       publisher_->publish(message);
     }
+
     rclcpp::TimerBase::SharedPtr timer_;
-    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
-    size_t count_;
+    rclcpp::Publisher<maritime_joystick_msgs::msg::JoyWithInfo>::SharedPtr publisher_;
+    std::string control_unit_id_;
+    std::string device_id_;
 };
 
 int main(int argc, char * argv[])

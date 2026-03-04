@@ -1,0 +1,14 @@
+services:
+  publisher_1:
+    build: .
+    environment:
+      - CONTROL_UNIT_ID=control_unit_1
+      - DEVICE_ID=device_1
+    network_mode: host
+
+  publisher_2:
+    build: .
+    environment:
+      - CONTROL_UNIT_ID=control_unit_2
+      - DEVICE_ID=device_2
+    network_mode: host

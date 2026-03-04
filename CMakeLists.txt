@@ -14,6 +14,8 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(example_interfaces REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(maritime_joystick_msgs REQUIRED)
 
 # Find libmylocal via CMake config file
 find_package(mylocal REQUIRED)
@@ -26,7 +28,7 @@ target_include_directories(${PROJECT_NAME}_lib PUBLIC
 
 # Executable
 add_executable(talker src/node.cpp)
-ament_target_dependencies(talker rclcpp std_msgs)
+ament_target_dependencies(talker rclcpp sensor_msgs maritime_joystick_msgs)
 target_link_libraries(talker mylocal::mylocal)
 
 install(TARGETS ${PROJECT_NAME}_lib
